@@ -7,7 +7,7 @@ bool row_searcher(std::vector<std::string> grid, std::string word, std::vector<s
     for ( int i = 0 ; i < grid.size() ; i++){
         int chr = 0;
         for ( int j = 0 ; j < grid[i].size() ; j++){
-            if ( (chr != 0) || (j < grid[i].size() - word.size())){
+            if ( (chr != 0) || (j <= grid[i].size() - word.size())){
                 if (grid[i][j] == word[chr]){
                     chr++;
                     if (chr == word.size()){
@@ -30,10 +30,10 @@ bool row_searcher(std::vector<std::string> grid, std::string word, std::vector<s
 }
 
 bool col_searcher(std::vector<std::string> grid, std::string word, std::vector<std::string>& solution){
-    for (int j = 0 ; j < grid.size() ; j++){
+    for (int j = 0 ; j < grid[0].size() ; j++){
         int chr = 0;
-        for (int i = 0 ; i < grid[0].size() ; i++){
-            if ((chr != 0) || (i < grid.size() - word.size())){
+        for (int i = 0 ; i < grid.size() ; i++){
+            if ((chr != 0) || (i <= grid.size() - word.size())){
                 if ( grid[i][j] == word[chr]){
                     chr++;
                     if (chr == word.size()){
