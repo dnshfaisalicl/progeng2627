@@ -7,7 +7,7 @@ bool row_searcher(std::vector<std::string> grid, std::string word, std::vector<s
     for ( int i = 0 ; i < grid.size() ; i++){
         int chr = 0;
         for ( int j = 0 ; j < grid[i].size() ; j++){
-            if ( j < grid[i].size() - word.size()){
+            if ( (chr != 0) || (j < grid[i].size() - word.size())){
                 if (grid[i][j] == word[chr]){
                     chr++;
                     if (chr == word.size()){
@@ -29,6 +29,31 @@ bool row_searcher(std::vector<std::string> grid, std::string word, std::vector<s
     return false;
 }
 
+bool col_searcher(std::vector<std::string> grid, std::string word, std::vector<std::string>& solution){
+    for (int j = 0 ; j < grid.size() ; j++){
+        int chr = 0;
+        for (int i = 0 ; i < grid[0].size() ; i++){
+            if ((chr != 0) || (i < grid.size() - word.size())){
+                if ( grid[i][j] == word[chr]){
+                    chr++;
+                    if (chr == word.size()){
+                        for (int k = 0 ; k < word.size() ; k++){
+                            solution[i-k][j] = grid[i-k][j];
+                        }
+                        return true;
+                    }
+                }
+            }
+            else if(grid[i][j] == word[0]){
+                chr = 1;
+            }
+            else{
+                chr = 0;
+            }
+        }
+    }
+    return false;
+}
 
 
 void find_words(
@@ -38,25 +63,7 @@ void find_words(
     std::vector<std::string>& not_found
 ){
 
-    for (int i = 0 ; i < words.size() ; i++){
-        if (!row_searcher(grid, words[i], solution)){
-            not_found.push_back(words[i]);
-        }
-
-    }
-
-
-
-
-
-
-
-
-    //how to output solution??
-    // initialise solution to be a grid of #
-    //overwrite positions with grid characters if they are part of a word
     std::string tmp;
-
     for ( int i = 0 ; i < grid[0].size() ; i++){
         tmp.push_back('#');
     }
@@ -65,6 +72,12 @@ void find_words(
         solution.push_back(tmp);
     }
 
+    for (int i = 0 ; i < words.size() ; i++){
+        if ((!row_searcher(grid, words[i], solution)) && (!col_searcher(grid, words[i], solution))){
+            not_found.push_back(words[i]);
+        }
+
+    }
 
 }
 
